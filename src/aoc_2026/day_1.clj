@@ -3,7 +3,7 @@
 
 (def input
   (->> (io/resource "2026/day1.txt")
-       io/reader
+       io/reader ;; Note: use `with-open` to properly release the reader
        line-seq
        (mapv parse-long)))
 
