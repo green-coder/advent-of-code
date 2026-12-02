@@ -27,10 +27,8 @@
 ;; => 3546
 
 ;; Part 2
-(loop [current-index 0
-       input (sort-by (partial get-distance current-index) > input)]
-  (if (seq input)
-    (recur (+ current-index (get-distance current-index (first input)))
-           (next input))
-    current-index))
+(reduce (fn [current-index target-index]
+          (+ current-index (get-distance current-index target-index)))
+        0
+        (sort-by (partial get-distance 0) > input))
 ;; => 5761
