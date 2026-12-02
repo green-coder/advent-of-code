@@ -32,3 +32,11 @@
         0
         (sort-by (partial get-distance 0) > input))
 ;; => 5761
+
+;; Part 2, slightly optimized version
+(- (* (count input) 6)
+   (- 6
+      (->> (distinct input)
+           (sort-by (partial get-distance 0) <)
+           first)))
+;; => 5761
