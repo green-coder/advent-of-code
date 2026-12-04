@@ -1,6 +1,6 @@
 {:paths ["src" "resources"]
- :deps  {;; Latest version of Clojure available in december 2021
-         org.clojure/clojure            {:mvn/version "1.12.7"}
+ :deps  {;; Latest version of Clojure available in december 2026
+         org.clojure/clojure            {:mvn/version "1.12.8"}
 
          ;; https://github.com/clojure/data.priority-map
          org.clojure/data.priority-map  {:mvn/version "1.2.1"}
