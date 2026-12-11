@@ -81,33 +81,31 @@
 (defn range+ [[min0 max0] [min1 max1]]
   [(+ min0 min1)
    (+ max0 max1)])
-#_ (range+ [10 20] [5 8])
+#_(range+ [10 20] [5 8]) ;; [15 28]
 
 (defn range- [[min0 max0] [min1 max1]]
   [(- min0 max1)
    (- max0 min1)])
-#_ (range- [10 20] [5 8])
+#_(range- [10 20] [5 8]) ;; [2 15]
 
 (defn range> [[min0 max0] b]
   (when (< b max0)
     [(max (inc b) min0) max0]))
-
-;(range> [10 20] 5)  ;; [10 20]
-;(range> [10 20] 15) ;; [16 20]
-;(range> [10 20] 19) ;; nil
-;(range> [10 20] 20) ;; nil
-;(range> [10 20] 25) ;; nil
+#_(range> [10 20] 5)  ;; [10 20]
+#_(range> [10 20] 15) ;; [16 20]
+#_(range> [10 20] 19) ;; [20 20]
+#_(range> [10 20] 20) ;; nil
+#_(range> [10 20] 25) ;; nil
 
 (defn range< [[min0 max0] b]
   (when (> b min0)
     [min0 (min (dec b) max0)]))
-
-;(range< [10 20] 5)  ;; nil
-;(range< [10 20] 10) ;; nil
-;(range< [10 20] 11) ;; [10 10]
-;(range< [10 20] 20) ;; nil
-;(range< [10 20] 21) ;; nil
-;(range< [10 20] 22) ;; nil
+#_(range< [10 20] 5)  ;; nil
+#_(range< [10 20] 10) ;; nil
+#_(range< [10 20] 11) ;; [10 10]
+#_(range< [10 20] 20) ;; [10 19]
+#_(range< [10 20] 21) ;; [10 20]
+#_(range< [10 20] 22) ;; [10 20]
 
 (defn reverse-add-range [result-range a sign b]
   ;result = acc + a
@@ -133,13 +131,6 @@
            :else [acc-range])
          (filterv some?))))
 
-(defn merge-2-ranges [[min0 max0 :as r0] [min1 max1 :as r1]]
-  (if (<= min1 (inc max0))
-    [[min0 max1]]
-    [r0 r1]))
-;(merge-2-ranges [1 10] [5 15])
-;(merge-2-ranges [1 10] [20 30])
-
 (defn merge-ranges [ranges]
   (loop [result #{}
          ranges (->> ranges
@@ -152,8 +143,7 @@
                  (cons [min0 max1] rs))
           (recur (conj result r0)
                  (cons r1 rs)))))))
-
-;(merge-ranges #{[1 10] [5 15] [20 30]}) ;; #{[1 15] [20 30]}
+#_(merge-ranges #{[1 10] [5 15] [20 30]}) ;; #{[1 15] [20 30]}
 
 (-> (reduce (fn [result-ranges [type a sign b :as inst]]
               (merge-ranges
