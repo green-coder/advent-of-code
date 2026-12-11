@@ -40,4 +40,7 @@
          lambdaisland/regal             {:mvn/version "0.1.175"}
 
          ;; https://github.com/Engelberg/instaparse
-         instaparse/instaparse          {:mvn/version "1.5.0"}}}
+         instaparse/instaparse          {:mvn/version "1.5.0"}
+
+         ;; https://commons.apache.org/proper/commons-math/
+         org.apache.commons/commons-math3 {:mvn/version "3.6.1"}}}
